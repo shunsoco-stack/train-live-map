@@ -20,7 +20,7 @@ export function EstimatedMotionHint() {
   if (!visible) return null;
 
   return (
-    <div className="app-material pointer-events-none absolute bottom-[8.25rem] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-orange-300/50 px-3 py-2 text-xs font-bold text-rail-text shadow-xl" role="status">
+    <div className="app-material pointer-events-none relative z-20 flex shrink-0 items-center gap-2 self-center whitespace-nowrap rounded-full border border-orange-300/50 px-3 py-2 text-xs font-bold text-rail-text shadow-xl" role="status">
       <Sparkles className="h-4 w-4 text-orange-300" aria-hidden />
       アイコンの動きは推定です
     </div>

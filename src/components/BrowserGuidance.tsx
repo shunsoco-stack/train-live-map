@@ -129,7 +129,7 @@ export function BrowserGuidance({
       {guidance === "x-in-app" && (
         <dialog
           ref={dialogRef}
-          className="browser-guidance-dialog app-sheet w-[calc(100%-2rem)] max-w-sm rounded-3xl border p-0 text-left text-rail-text"
+          className="browser-guidance-dialog app-sheet pointer-events-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl border p-0 text-left text-rail-text"
           aria-labelledby="x-browser-guidance-title"
           aria-describedby="x-browser-guidance-description"
           onCancel={(event) => {
@@ -200,7 +200,7 @@ export function BrowserGuidance({
           <section
             role="region"
             aria-labelledby="safari-install-guidance-title"
-            className="browser-guidance-card app-material pointer-events-auto z-30 rounded-2xl border border-orange-300/35 p-3.5 text-rail-text"
+            className="browser-guidance-card app-material pointer-events-auto relative z-30 min-h-0 w-full overflow-y-auto overscroll-contain rounded-2xl border border-orange-300/35 p-3.5 text-rail-text"
           >
             <div className="flex items-start gap-3">
               <Image

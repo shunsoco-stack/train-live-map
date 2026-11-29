@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Loader2 } from "lucide-react";
 import { NinjaAdMaxSlot } from "@/components/ninja-admax-slot";
 import { AppHeader } from "@/components/AppHeader";
@@ -12,7 +12,7 @@ import { CommunityReportSheet } from "@/features/community/CommunityReportSheet"
 import { MapPanel } from "@/features/map/MapPanel";
 import { RailwayFilterSheet } from "@/features/railways/RailwayFilterSheet";
 import { useRailwayNetwork } from "@/features/railways/useRailwayNetwork";
-import { ServiceStatusBar } from "@/features/service-status/ServiceStatusBar";
+import { ServiceStatusFooter } from "@/features/service-status/ServiceStatusFooter";
 import { TrainDetailPanel } from "@/features/trains/TrainDetailPanel";
 import { TrainFilterBar } from "@/features/trains/TrainFilterBar";
 import { LegendSheet } from "@/features/trains/LegendSheet";
@@ -20,6 +20,7 @@ import { TrainSearch } from "@/features/trains/TrainSearch";
 import { EstimatedMotionHint } from "@/features/trains/EstimatedMotionHint";
 import { MapEmptyState } from "@/features/trains/MapEmptyState";
 import { useTrainData } from "@/features/trains/useTrainData";
+import { isFlipRectVisible, type FlipRect } from "@/lib/flip";
 import { useNow } from "@/lib/useNow";
 import { serviceStatusesForVisibleLines } from "@/lib/serviceStatus";
 import {
@@ -32,6 +33,27 @@ const VISIBLE_LINES_STORAGE_KEY = "train-live-map:visible-lines";
 const SELECTION_DEFAULT_VERSION_KEY =
   "train-live-map:visible-lines-default-version";
 const SELECTION_DEFAULT_VERSION = "2";
+const HEADER_REVEAL_DELAY_MS = 3000;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const preference = window.matchMedia(REDUCED_MOTION_QUERY);
+  preference.addEventListener("change", onChange);
+  return () => preference.removeEventListener("change", onChange);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function serverPrefersReducedMotion() {
+  return false;
+}
+
+interface TrainSelection {
+  id: string;
+  firstRect: FlipRect | null;
+}
 
 /**
  * アプリ全体を束ねるクライアントコンポーネント。
@@ -53,6 +75,7 @@ export function TrainDashboard() {
     lastUpdatedAt,
     dataUpdatedAt,
     serviceStatusFailureCount,
+    serviceStatusReady,
     refresh,
   } = useTrainData(visibleLineIds);
   const {
@@ -64,9 +87,63 @@ export function TrainDashboard() {
   const now = useNow(10_000);
 
   const [filter, setFilter] = useState<TrainFilterKey>("all");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<TrainSelection | null>(null);
+  const selectedId = selection?.id ?? null;
   const [legendOpen, setLegendOpen] = useState(false);
   const [railwayFilterOpenRequest, setRailwayFilterOpenRequest] = useState(0);
+  const [headerCompact, setHeaderCompact] = useState(false);
+  const headerRevealTimer = useRef<number | null>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    prefersReducedMotion,
+    serverPrefersReducedMotion,
+  );
+  const compact = headerCompact && !reducedMotion;
+
+  const clearHeaderRevealTimer = useCallback(() => {
+    if (headerRevealTimer.current === null) return;
+    window.clearTimeout(headerRevealTimer.current);
+    headerRevealTimer.current = null;
+  }, []);
+
+  const revealHeader = useCallback(() => {
+    clearHeaderRevealTimer();
+    setHeaderCompact(false);
+  }, [clearHeaderRevealTimer]);
+
+  const handleMapInteraction = useCallback((interacting: boolean) => {
+    clearHeaderRevealTimer();
+    if (!interacting) {
+      headerRevealTimer.current = window.setTimeout(revealHeader, HEADER_REVEAL_DELAY_MS);
+      return;
+    }
+    if (prefersReducedMotion() || document.activeElement?.closest(".app-header-status")) {
+      revealHeader();
+      return;
+    }
+    setHeaderCompact(true);
+  }, [clearHeaderRevealTimer, revealHeader]);
+
+  useEffect(() => {
+    return clearHeaderRevealTimer;
+  }, [clearHeaderRevealTimer]);
+
+  useEffect(() => subscribeToReducedMotion(() => {
+    if (prefersReducedMotion()) revealHeader();
+  }), [revealHeader]);
+
+  const selectTrain = useCallback((id: string, source?: HTMLElement) => {
+    if (id === selectedId) return;
+    const rect = source?.isConnected && !prefersReducedMotion()
+      ? source.getBoundingClientRect()
+      : null;
+    setSelection({
+      id,
+      firstRect: rect && isFlipRectVisible(rect, window.innerWidth, window.innerHeight)
+        ? rect
+        : null,
+    });
+  }, [selectedId]);
 
   useEffect(() => {
     if (railwayLoading || railwaySelectionReady.current) return;
@@ -167,56 +244,71 @@ export function TrainDashboard() {
     : null;
 
   return (
-    <div className="flex h-[100dvh] flex-col overflow-hidden bg-rail-bg">
+    <div
+      className="train-dashboard flex h-[100dvh] flex-col overflow-hidden bg-rail-bg"
+      data-header-compact={compact}
+    >
       <AppHeader
         lastUpdatedAt={lastUpdatedAt}
         dataUpdatedAt={dataUpdatedAt}
         source={source}
         onOpenLegend={() => setLegendOpen(true)}
+        compact={compact}
+        onReveal={revealHeader}
       />
 
-      <main className="relative flex-1">
+      <main className="relative min-h-0 flex-1">
         {/* 地図(画面の中心) */}
         <MapPanel
           trains={filteredTrains}
           railwayLines={railwayLines}
           visibleLineIds={visibleLineIds}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={selectTrain}
+          onInteractionChange={handleMapInteraction}
           now={now}
         />
 
-        <RailwayFilterSheet
-          options={railwayOptions}
-          visibleIds={visibleLineIds}
-          onChange={setVisibleLineIds}
-          loading={railwayLoading}
-          openRequest={railwayFilterOpenRequest}
-        />
-
-        <CommunityReportSheet
-          options={railwayOptions}
-          visibleLineIds={visibleLineIds}
-        />
-
-        {/* 上部オーバーレイ: 運行情報・エラー */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2 p-3">
-          {(serviceStatusFailureCount >= 2 || railwayFailureCount >= 2) && (
-            <p className="app-material rounded-xl border border-amber-400/40 px-3 py-2 text-xs text-amber-100" role="status">
-              運行情報を更新できていません（前回の情報を表示中）
-            </p>
-          )}
-          <div className="flex max-h-36 flex-col gap-2 overflow-y-auto">
-            {visibleServiceStatuses.map((status) => (
-              <ServiceStatusBar
-                key={status.lineId}
-                serviceStatus={status}
-              />
-            ))}
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between pt-[var(--app-header-status-height)]">
+          <div className="app-map-top-overlay relative z-10 flex shrink-0 flex-col gap-2 p-3 pr-12 sm:pr-3">
+            {(serviceStatusFailureCount >= 2 || railwayFailureCount >= 2) && (
+              <p className="app-material rounded-xl border border-amber-400/40 px-3 py-2 text-xs text-amber-100" role="status">
+                運行情報を更新できていません（前回の情報を表示中）
+              </p>
+            )}
+            <DataSourceNotice notice={notice} fallback={fallback} />
+            {!emptyState && error && <ErrorNotice message={error} onRetry={refresh} />}
+            <TrainSearch trains={trainsOnVisibleLines} onSelect={selectTrain} />
           </div>
-          <DataSourceNotice notice={notice} fallback={fallback} />
-          {!emptyState && error && <ErrorNotice message={error} onRetry={refresh} />}
-          <TrainSearch trains={trainsOnVisibleLines} onSelect={setSelectedId} />
+
+          <div className="flex min-h-0 flex-col gap-2 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
+            {!loading && <EstimatedMotionHint />}
+            <BrowserGuidance
+              hideSafariInstallGuidance={loading || selectedTrain !== null}
+            />
+            <ServiceStatusFooter
+              statuses={visibleServiceStatuses}
+              ready={!loading && (lastUpdatedAt !== null || serviceStatusReady)}
+              hasStatusData={serviceStatusReady}
+              reducedMotion={reducedMotion}
+            />
+            <div className="flex shrink-0 items-center justify-between gap-2">
+              <CommunityReportSheet
+                options={railwayOptions}
+                visibleLineIds={visibleLineIds}
+              />
+              <RailwayFilterSheet
+                options={railwayOptions}
+                visibleIds={visibleLineIds}
+                onChange={setVisibleLineIds}
+                loading={railwayLoading}
+                openRequest={railwayFilterOpenRequest}
+              />
+            </div>
+            <div className="relative z-10 shrink-0">
+              <TrainFilterBar value={filter} onChange={setFilter} counts={counts} />
+            </div>
+          </div>
         </div>
 
         {emptyState && (
@@ -227,17 +319,6 @@ export function TrainDashboard() {
             onRetry={refresh}
           />
         )}
-        {!loading && <EstimatedMotionHint />}
-
-        {/* 下部オーバーレイ: フィルター */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 p-3 safe-bottom">
-          <TrainFilterBar value={filter} onChange={setFilter} counts={counts} />
-        </div>
-
-        <BrowserGuidance
-          hideSafariInstallGuidance={loading || selectedTrain !== null}
-        />
-
         {/* 初回ロード表示 */}
         {loading && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-rail-bg/80">
@@ -252,7 +333,11 @@ export function TrainDashboard() {
       <NinjaAdMaxSlot />
 
       {/* 詳細ボトムシート */}
-      <TrainDetailPanel train={selectedTrain} onClose={() => setSelectedId(null)} />
+      <TrainDetailPanel
+        train={selectedTrain}
+        firstRect={selection?.firstRect}
+        onClose={() => setSelection(null)}
+      />
       <LegendSheet open={legendOpen} onClose={() => setLegendOpen(false)} />
     </div>
   );

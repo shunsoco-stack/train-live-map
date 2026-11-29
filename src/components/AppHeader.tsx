@@ -9,6 +9,8 @@ interface AppHeaderProps {
   lastUpdatedAt: Date | null;
   dataUpdatedAt: Date | null;
   source: ProviderSource;
+  compact: boolean;
+  onReveal: () => void;
   onOpenLegend: () => void;
 }
 
@@ -17,11 +19,17 @@ export function AppHeader({
   lastUpdatedAt,
   dataUpdatedAt,
   source,
+  compact,
+  onReveal,
   onOpenLegend,
 }: AppHeaderProps) {
   return (
-    <header className="app-material safe-top pointer-events-auto relative z-20 border-b border-rail-border/70 px-3 py-1.5">
-      <div className="flex items-center justify-between gap-2">
+    <header
+      className="relative z-20 shrink-0"
+      onClick={onReveal}
+      onFocusCapture={onReveal}
+    >
+      <div className="app-material safe-top relative z-10 flex items-center justify-between gap-2 border-b border-rail-border/70 px-3 py-1.5">
         <div className="flex items-center gap-2">
           <Image
             src="/icons/train-live-map-jr-east-kanto-192.png"
@@ -47,12 +55,20 @@ export function AppHeader({
           </button>
         </div>
       </div>
-      <div className="mt-1 flex min-h-9 items-center justify-between gap-2">
-        <UpdateStatus
-          lastUpdatedAt={lastUpdatedAt}
-          dataUpdatedAt={dataUpdatedAt}
-        />
-        <DataUsageNotice source={source} />
+      <div className="pointer-events-none absolute inset-x-0 top-full h-[var(--app-header-status-height)] overflow-hidden">
+        <div
+          className="app-header-status flex h-full items-center justify-between gap-2 border-b border-rail-border/70 bg-[#24170d]/95 px-3"
+          data-compact={compact}
+          inert={compact}
+        >
+          <UpdateStatus
+            lastUpdatedAt={lastUpdatedAt}
+            dataUpdatedAt={dataUpdatedAt}
+          />
+          <div className={compact ? undefined : "pointer-events-auto"}>
+            <DataUsageNotice source={source} />
+          </div>
+        </div>
       </div>
     </header>
   );
