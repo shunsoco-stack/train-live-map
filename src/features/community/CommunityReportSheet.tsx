@@ -128,7 +128,7 @@ export function CommunityReportSheet({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="app-material pressable pointer-events-auto absolute bottom-[4.75rem] left-3 z-20 flex min-h-12 items-center gap-2 rounded-full border border-sky-300/65 px-3.5 text-sm font-bold text-rail-text hover:border-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+        className="app-material pressable pointer-events-auto relative z-20 flex min-h-12 items-center gap-2 rounded-full border border-sky-300/65 px-3.5 text-sm font-bold text-rail-text hover:border-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
         aria-label={`みんなの運行情報を開く。表示路線に${visibleVoteCount}件の投稿`}
       >
         <UsersRound className="h-4 w-4 text-sky-300" aria-hidden />

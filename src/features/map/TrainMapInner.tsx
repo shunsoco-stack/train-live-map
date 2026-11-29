@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -26,7 +26,8 @@ interface TrainMapInnerProps {
   railwayLines: RailwayMapLine[];
   visibleLineIds: ReadonlySet<string>;
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, source?: HTMLElement) => void;
+  onInteractionChange: (interacting: boolean) => void;
   /** 色再計算のための現在時刻(1秒ごとに更新される) */
   now: Date;
 }
@@ -255,6 +256,7 @@ export default function TrainMapInner({
   visibleLineIds,
   selectedId,
   onSelect,
+  onInteractionChange,
   now,
 }: TrainMapInnerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -272,6 +274,7 @@ export default function TrainMapInner({
   // 最新の onSelect を参照するための ref(マーカー生成時のクロージャ固定を回避)
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const notifyInteractionChange = useEffectEvent(onInteractionChange);
   const visibleBounds = useMemo(
     () => getVisibleRailwayBounds(railwayLines, visibleLineIds),
     [railwayLines, visibleLineIds],
@@ -292,6 +295,29 @@ export default function TrainMapInner({
       attributionControl: false,
     });
     mapRef.current = map;
+
+    let userMoving = false;
+    let boxZoomPending = false;
+    const setUserMoving = (moving: boolean) => {
+      if (userMoving === moving) return;
+      userMoving = moving;
+      notifyInteractionChange(moving);
+    };
+    const handleMoveStart = (event: maplibregl.MapMovementEvent) => {
+      // 地図操作と、路線変更や列車選択に伴うカメラ移動を区別する。
+      const userInitiated = Boolean(event.originalEvent) || boxZoomPending;
+      boxZoomPending = false;
+      setUserMoving(userInitiated);
+    };
+    const handleMoveEnd = () => setUserMoving(false);
+    const handleBoxZoomEnd = () => {
+      // Shift+ドラッグのズームは、このイベント直後のカメラ移動に originalEvent がない。
+      boxZoomPending = true;
+      queueMicrotask(() => { boxZoomPending = false; });
+    };
+    map.on("movestart", handleMoveStart);
+    map.on("moveend", handleMoveEnd);
+    map.on("boxzoomend", handleBoxZoomEnd);
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const geolocateControl = new maplibregl.GeolocateControl({
@@ -323,6 +349,10 @@ export default function TrainMapInner({
     });
 
     return () => {
+      map.off("movestart", handleMoveStart);
+      map.off("moveend", handleMoveEnd);
+      map.off("boxzoomend", handleBoxZoomEnd);
+      setUserMoving(false);
       map.remove();
       mapRef.current = null;
       loadedRef.current = false;
@@ -625,11 +655,12 @@ export default function TrainMapInner({
       let marker = markers.get(train.id);
       if (!marker) {
         const el = createTrainElement();
-        el.addEventListener("click", () => onSelectRef.current(train.id));
+        const select = () => onSelectRef.current(train.id, el);
+        el.addEventListener("click", select);
         el.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            onSelectRef.current(train.id);
+            select();
           }
         });
         marker = new maplibregl.Marker({ element: el, anchor: "center" });
@@ -758,8 +789,10 @@ export default function TrainMapInner({
         role="application"
       />
       {geolocationMessage && (
-        <div className="app-material pointer-events-none absolute left-1/2 top-3 z-30 w-[calc(100%-1.5rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-amber-400/60 px-4 py-3 text-sm text-amber-100 shadow-xl" role="status">
-          {geolocationMessage}
+        <div className="app-map-top-overlay pointer-events-none absolute inset-x-0 top-[calc(0.75rem+var(--app-header-status-height))] z-30 flex justify-center px-3">
+          <div className="app-material w-full max-w-sm rounded-2xl border border-amber-400/60 px-4 py-3 text-sm text-amber-100 shadow-xl" role="status">
+            {geolocationMessage}
+          </div>
         </div>
       )}
     </>

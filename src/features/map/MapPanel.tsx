@@ -31,7 +31,8 @@ interface MapPanelProps {
   railwayLines: RailwayMapLine[];
   visibleLineIds: ReadonlySet<string>;
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, source?: HTMLElement) => void;
+  onInteractionChange: (interacting: boolean) => void;
   now: Date;
 }
 

@@ -1,18 +1,21 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { TrainLocation } from "@/types/train";
 
 interface TrainSearchProps {
   trains: TrainLocation[];
-  onSelect: (id: string) => void;
+  onSelect: (id: string, source?: HTMLElement) => void;
 }
+
+const IDENTITY_SELECTOR = "[data-train-search-identity]";
 
 export function TrainSearch({ trains, onSelect }: TrainSearchProps) {
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [showResults, setShowResults] = useState(false);
+  const resultsRef = useRef<HTMLUListElement>(null);
   const normalizedQuery = query.trim().toLocaleLowerCase("ja");
   const matches = useMemo(
     () =>
@@ -26,18 +29,18 @@ export function TrainSearch({ trains, onSelect }: TrainSearchProps) {
     [normalizedQuery, trains],
   );
 
-  const select = (train: TrainLocation) => {
+  const select = (train: TrainLocation, source: HTMLElement | null | undefined) => {
+    onSelect(train.id, source ?? undefined);
     setQuery(train.trainNumber);
     setMessage(null);
     setShowResults(false);
-    onSelect(train.id);
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const first = matches[0];
     if (first) {
-      select(first);
+      select(first, resultsRef.current?.querySelector<HTMLElement>(IDENTITY_SELECTOR));
     } else if (normalizedQuery) {
       setMessage("一致する列車が見つかりません");
     }
@@ -85,24 +88,34 @@ export function TrainSearch({ trains, onSelect }: TrainSearchProps) {
       </form>
 
       {showResults && normalizedQuery && matches.length > 0 && (
-        <ul className="app-sheet absolute left-0 right-0 top-[calc(100%+0.375rem)] overflow-hidden rounded-2xl border shadow-xl">
+        <ul
+          ref={resultsRef}
+          className="app-sheet absolute left-0 right-0 top-[calc(100%+0.375rem)] overflow-hidden rounded-2xl border shadow-xl"
+        >
           {matches.map((train) => (
             <li key={train.id}>
               <button
                 type="button"
-                onClick={() => select(train)}
-                className="pressable flex min-h-11 w-full items-center gap-2 border-b border-rail-border/60 px-3 text-left last:border-b-0 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-300"
+                onClick={(event) =>
+                  select(train, event.currentTarget.querySelector<HTMLElement>(IDENTITY_SELECTOR))
+                }
+                className="pressable flex min-h-11 w-full items-center border-b border-rail-border/60 px-3 text-left last:border-b-0 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-300"
               >
-                <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: train.lineColor }}
-                  aria-hidden
-                />
                 <span className="min-w-0">
-                  <span className="block text-sm font-bold text-rail-text">
-                    {train.trainNumber}
+                  <span
+                    data-train-search-identity=""
+                    className="inline-flex max-w-full items-center gap-2 align-top"
+                  >
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: train.lineColor }}
+                      aria-hidden
+                    />
+                    <span className="truncate text-sm font-bold text-rail-text">
+                      {train.trainNumber}
+                    </span>
                   </span>
-                  <span className="block truncate text-[11px] text-rail-muted">
+                  <span className="block truncate pl-[1.125rem] text-[11px] text-rail-muted">
                     {train.lineName}・{train.destination}行
                   </span>
                 </span>

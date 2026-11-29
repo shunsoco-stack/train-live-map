@@ -27,6 +27,8 @@ interface TrainDataState {
   dataUpdatedAt: Date | null;
   /** 運行情報APIの連続失敗回数。成功時に0へ戻す。 */
   serviceStatusFailureCount: number;
+  /** 運行情報の取得に一度でも成功したか。 */
+  serviceStatusReady: boolean;
 }
 
 interface UseTrainDataResult extends TrainDataState {
@@ -54,6 +56,7 @@ export function useTrainData(visibleLineIds: ReadonlySet<string>): UseTrainDataR
     lastUpdatedAt: null,
     dataUpdatedAt: null,
     serviceStatusFailureCount: 0,
+    serviceStatusReady: false,
   });
 
   const loadTrains = useCallback(async (signal?: AbortSignal) => {
@@ -99,6 +102,7 @@ export function useTrainData(visibleLineIds: ReadonlySet<string>): UseTrainDataR
         ...prev,
         serviceStatuses: data.serviceStatuses ?? [data.serviceStatus],
         serviceStatusFailureCount: 0,
+        serviceStatusReady: true,
       }));
     } catch {
       if (signal?.aborted) return;

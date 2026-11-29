@@ -48,6 +48,43 @@ body {
   will-change: transform, opacity;
 }
 
+.train-dashboard {
+  --app-header-status-height: 3rem;
+}
+
+.app-header-status,
+.app-map-top-overlay,
+.service-status-footer,
+.service-status-list {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-header-status,
+.service-status-footer,
+.service-status-list {
+  transition-property: transform, opacity;
+}
+
+.app-header-status[data-compact="true"] {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+[data-header-compact="true"] .app-map-top-overlay {
+  transform: translateY(calc(-1 * var(--app-header-status-height)));
+}
+
+.service-status-footer[data-visible="false"],
+.service-status-list[data-expanded="false"] {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+.service-status-footer[data-reduced-motion="true"],
+.service-status-footer[data-reduced-motion="true"] .service-status-list {
+  transition: none;
+}
+
 .pressable {
   touch-action: manipulation;
   transition:
@@ -147,10 +184,6 @@ body {
 }
 
 .browser-guidance-card {
-  position: absolute;
-  right: 0.75rem;
-  bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
-  left: 0.75rem;
   max-width: 28rem;
   margin-inline: auto;
   animation: guidance-card-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -216,6 +249,18 @@ body {
   .pressable,
   .train-marker [data-icon] {
     transition-duration: 0.01ms !important;
+  }
+
+  .app-header-status,
+  .app-map-top-overlay,
+  .service-status-footer,
+  .service-status-list {
+    transition: none;
+    transform: none !important;
+  }
+
+  .app-header-status[data-compact="true"] {
+    opacity: 1;
   }
 }
 

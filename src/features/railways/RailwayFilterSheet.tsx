@@ -129,7 +129,7 @@ export function RailwayFilterSheet({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="app-material pressable pointer-events-auto absolute bottom-[4.75rem] right-3 z-20 flex min-h-12 items-center gap-2 rounded-full border border-orange-300/70 px-3.5 text-sm font-bold text-rail-text hover:border-rail-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
+        className="app-material pressable pointer-events-auto relative z-20 flex min-h-12 items-center gap-2 rounded-full border border-orange-300/70 px-3.5 text-sm font-bold text-rail-text hover:border-rail-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
         aria-label={`表示路線を選ぶ。${selectedCount}路線を表示中`}
       >
         <Layers3 className="h-4 w-4 text-rail-accent" aria-hidden />
@@ -141,7 +141,7 @@ export function RailwayFilterSheet({
 
       {open && (
         <div
-          className="fixed inset-0 z-40 flex items-end justify-center"
+          className="pointer-events-auto fixed inset-0 z-40 flex items-end justify-center"
           role="dialog"
           aria-modal="true"
           aria-labelledby="railway-filter-title"
