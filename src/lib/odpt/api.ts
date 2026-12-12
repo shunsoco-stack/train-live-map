@@ -1,5 +1,6 @@
 import { getOdptConfig, isOdptConfigured, type OdptConfig } from "./config.ts";
 import type {
+  OdptPassengerSurvey,
   OdptRailway,
   OdptStation,
   OdptTrain,
@@ -217,6 +218,16 @@ export function fetchOdptStations(
   config: OdptConfig = getOdptConfig(),
 ): Promise<FetchResult<OdptStation[]>> {
   return fetchWithRetry<OdptStation[]>(config, "odpt:Station", {
+    "odpt:operator": operator,
+  });
+}
+
+/** 指定事業者の駅別乗降者数(odpt:PassengerSurvey)を取得する。 */
+export function fetchOdptPassengerSurveys(
+  operator: string,
+  config: OdptConfig = getOdptConfig(),
+): Promise<FetchResult<OdptPassengerSurvey[]>> {
+  return fetchWithRetry<OdptPassengerSurvey[]>(config, "odpt:PassengerSurvey", {
     "odpt:operator": operator,
   });
 }
