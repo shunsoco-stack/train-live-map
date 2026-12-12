@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { DataSourceNotice } from "@/components/DataSourceNotice";
 import { getCrowdWindows, selectDispersalStations } from "@/lib/venues/access";
+import { initialVenueAccessState, reduceVenueAccessState } from "@/lib/venues/accessState";
 import { venueDateTime, venueTime } from "@/lib/venues/format";
 import type { VenueAccessResponse, VenueAccessStation, VenueAccessRoute } from "@/types/venue";
 
-type AccessState =
-  | { kind: "loading" | "error" }
-  | { kind: "ready"; access: VenueAccessResponse };
+const REFRESH_MS = 60_000;
 
 const routeStatuses = {
   normal: { text: "平常", mark: "○", color: "text-emerald-300" },
@@ -160,27 +159,57 @@ function CrowdGuidance({
 }
 
 export function VenueTransit({ venueId, kickoffAt }: { venueId: string; kickoffAt: string | null }) {
-  const [state, setState] = useState<AccessState>({ kind: "loading" });
+  const [state, dispatch] = useReducer(reduceVenueAccessState, initialVenueAccessState);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let refreshTimer: number | undefined;
+    let activeRequest: AbortController | undefined;
 
     async function loadAccess() {
+      if (document.visibilityState !== "visible" || activeRequest) return;
+
+      const controller = new AbortController();
+      activeRequest = controller;
       try {
         const response = await fetch(`/api/venues/${encodeURIComponent(venueId)}/access`, {
+          cache: "no-store",
           signal: controller.signal,
         });
         if (!response.ok) throw new Error("Venue access request failed");
         const access: VenueAccessResponse = await response.json();
-        if (!controller.signal.aborted) setState({ kind: "ready", access });
+        if (!controller.signal.aborted) dispatch({ type: "success", access });
       } catch {
-        if (!controller.signal.aborted) setState({ kind: "error" });
+        if (!controller.signal.aborted) dispatch({ type: "failure" });
+      } finally {
+        if (activeRequest === controller) {
+          activeRequest = undefined;
+          if (document.visibilityState === "visible") {
+            // 運行情報のサーバーキャッシュは取得完了から60秒で失効する。
+            refreshTimer = window.setTimeout(() => void loadAccess(), REFRESH_MS);
+          }
+        }
       }
     }
 
+    function stopRefreshing() {
+      window.clearTimeout(refreshTimer);
+      const controller = activeRequest;
+      activeRequest = undefined;
+      controller?.abort();
+    }
+
+    function handleVisibilityChange() {
+      stopRefreshing();
+      void loadAccess();
+    }
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     void loadAccess();
-    return () => controller.abort();
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      stopRefreshing();
+    };
   }, [venueId, attempt]);
 
   const access = state.kind === "ready" ? state.access : undefined;
@@ -199,7 +228,7 @@ export function VenueTransit({ venueId, kickoffAt }: { venueId: string; kickoffA
               type="button"
               className="pressable mt-2 min-h-11 rounded-lg border border-rail-border px-3 text-sm font-semibold text-orange-200 hover:border-orange-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300"
               onClick={() => {
-                setState({ kind: "loading" });
+                dispatch({ type: "retry" });
                 setAttempt((value) => value + 1);
               }}
             >
@@ -209,6 +238,11 @@ export function VenueTransit({ venueId, kickoffAt }: { venueId: string; kickoffA
         )}
         {access && (
           <div className="mt-3 space-y-3">
+            {state.kind === "ready" && state.refreshFailed && (
+              <p role="status" className="text-sm text-amber-200">
+                運行情報を更新できませんでした。前回取得した情報を表示しています。
+              </p>
+            )}
             <DataSourceNotice
               notice={access.notice ?? (access.source === "mock" ? "現在モックデータを表示しています" : null)}
               fallback={access.source === "mock"}

@@ -94,18 +94,24 @@ export default async function VenuesPage({
               <VenueSchedule {...schedule} />
             </>
           ) : (
-            <>
-              <p className="mt-2 text-sm leading-relaxed text-rail-muted">
-                この会場は会場ナビのODPT対象地域外です。公式のアクセス案内をご確認ください。
-              </p>
-              <ul className="mt-3 space-y-2 text-sm">
+            <p className="mt-2 text-sm leading-relaxed text-rail-muted">
+              この会場は会場ナビのODPT対象地域外です。公式のアクセス案内をご確認ください。
+            </p>
+          )}
+          {venue.accessStations.length > 0 && (
+            <div className="mt-4 border-t border-rail-border pt-4">
+              <h3 className="text-sm font-bold">公式のアクセス案内</h3>
+              <ul className="mt-2 space-y-2 text-sm">
                 {venue.accessStations.map((station) => (
                   <li key={`${station.operator}:${station.name}`}>
-                    {station.operator} {station.line} {station.name}駅（{station.walkText}）
+                    <p>{station.operator} {station.line} {station.name}駅（{station.walkText}）</p>
+                    {venue.odptCoverage === "kanto" && station.operator === "埼玉高速鉄道" && (
+                      <p className="mt-1 text-xs text-rail-muted">この駅の運行情報はODPTで取得できません</p>
+                    )}
                   </li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
           <a
             href={venue.links.officialAccess}

@@ -9,7 +9,10 @@ import {
   selectDispersalStations,
   selectNearestStations,
 } from "./access.ts";
+import { initialVenueAccessState, reduceVenueAccessState } from "./accessState.ts";
+import venueCatalog from "../../data/venues/venues.json" with { type: "json" };
 import type {
+  VenueAccessResponse,
   VenueAccessStation,
   VenueMatch,
   VenueServiceStatus,
@@ -143,6 +146,38 @@ test("最寄り駅を除き、徒歩が15分増までで平常の路線がある
     [mixed, atLimit],
   );
   assert.deepEqual(selectDispersalStations([]), []);
+});
+
+test("初回の取得失敗後は再試行できる", () => {
+  const failed = reduceVenueAccessState(initialVenueAccessState, { type: "failure" });
+  assert.deepEqual(failed, { kind: "error" });
+  assert.equal(reduceVenueAccessState(failed, { type: "retry" }), initialVenueAccessState);
+});
+
+test("更新失敗時は取得時刻と分散候補を保持し、更新成功時に差し替える", () => {
+  const access: VenueAccessResponse = {
+    venue: { ...venueCatalog.venues[0], odptCoverage: "kanto", accessStations: [] },
+    source: "odpt",
+    warnings: [],
+    fetchedAt: "2026-12-29T03:00:00Z",
+    stations: [station(180, 3, ["normal"]), station(300, 5, ["normal"])],
+  };
+  const ready = reduceVenueAccessState(initialVenueAccessState, { type: "success", access });
+  const failed = reduceVenueAccessState(ready, { type: "failure" });
+  assert.deepEqual(failed, { kind: "ready", access, refreshFailed: true });
+
+  const refreshed = reduceVenueAccessState(failed, {
+    type: "success",
+    access: {
+      ...access,
+      fetchedAt: "2026-12-29T03:01:00Z",
+      stations: [access.stations[0], station(300, 5, ["delayed"])],
+    },
+  });
+  assert.equal(refreshed.kind, "ready");
+  assert.equal(refreshed.refreshFailed, false);
+  assert.equal(refreshed.access.fetchedAt, "2026-12-29T03:01:00Z");
+  assert.deepEqual(selectDispersalStations(refreshed.access.stations), []);
 });
 
 test("運行情報を平常・遅延・見合わせ・情報なしに分類する", () => {

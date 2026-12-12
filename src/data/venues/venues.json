@@ -450,7 +450,16 @@
         "note": "住所から求めた代表点。会場の入口位置ではない"
       },
       "odptCoverage": "kanto",
-      "accessStations": [],
+      "accessStations": [
+        {
+          "name": "浦和美園",
+          "operator": "埼玉高速鉄道",
+          "line": "埼玉高速鉄道線（埼玉スタジアム線）",
+          "walkText": "歩行者専用道路(1.2km)・徒歩15分",
+          "origin": "official",
+          "sourceUrl": "https://www.stadium2002.com/access.html"
+        }
+      ],
       "links": {
         "officialAccess": "https://www.stadium2002.com/access.html",
         "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
