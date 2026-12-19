@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getVenue, venues } from "@/data/venues";
+import { VenueHokonavi } from "@/features/venues/VenueHokonavi";
 import { VenuePicker } from "@/features/venues/VenuePicker";
 import { VenueTransit } from "@/features/venues/VenueTransit";
 import { getVenueMatchSchedule } from "@/lib/venues/access";
@@ -95,7 +96,7 @@ export default async function VenuesPage({
             </>
           ) : (
             <p className="mt-2 text-sm leading-relaxed text-rail-muted">
-              この会場は会場ナビのODPT対象地域外です。公式のアクセス案内をご確認ください。
+              この会場はODPT対象地域外のため、駅時刻表の本数目安と駅座標に基づく基本徒歩案内は対象外です。公式のアクセス案内をご確認ください。
             </p>
           )}
           {venue.accessStations.length > 0 && (
@@ -125,6 +126,7 @@ export default async function VenuesPage({
         {schedule && (
           <VenueTransit key={venue.id} venueId={venue.id} kickoffAt={schedule.nextMatch?.kickoffAt ?? null} />
         )}
+        <VenueHokonavi venueId={venue.id} />
       </main>
     </div>
   );

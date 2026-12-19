@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-19T14:20:02.632Z",
+  "licenseUrl": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+  "venues": [
+    {
+      "id": "tokyo-national-stadium",
+      "coverage": "venue_and_station",
+      "datasets": [
+        {
+          "id": "nwd_national_stadium",
+          "title": "歩行空間ネットワークデータ（東京都新宿区・新国立競技場周辺）",
+          "url": "https://ckan.hokonavi.go.jp/dataset/nwd_national_stadium",
+          "updated": "2021-05-26",
+          "linkCount": 457
+        },
+        {
+          "id": "station_oedo_kokuritsu-kyogijo",
+          "title": "歩行空間ネットワークデータ（都営地下鉄大江戸線 国立競技場駅）",
+          "url": "https://ckan.hokonavi.go.jp/dataset/station_oedo_kokuritsu-kyogijo",
+          "updated": "2026-09-17",
+          "linkCount": 333
+        },
+        {
+          "id": "nwd_sendagaya_station",
+          "title": "歩行空間ネットワークデータ（渋谷区千駄ヶ谷駅周辺）",
+          "url": "https://ckan.hokonavi.go.jp/dataset/nwd_sendagaya_station",
+          "updated": "2019-11-29",
+          "linkCount": 2180
+        }
+      ],
+      "metrics": {
+        "linkCount": 2970,
+        "lowStep": {
+          "count": 2722,
+          "known": 2953,
+          "percent": 92.2
+        },
+        "wide": {
+          "count": 2353,
+          "known": 2952,
+          "percent": 79.7
+        },
+        "gentle": {
+          "count": 2193,
+          "known": 2953,
+          "percent": 74.3
+        },
+        "tactile": {
+          "count": 788,
+          "known": 2952,
+          "percent": 26.7
+        },
+        "roof": {
+          "count": 317,
+          "known": 2953,
+          "percent": 10.7
+        },
+        "routeTypes": {
+          "known": 2953,
+          "elevator": 12,
+          "escalator": 21,
+          "stairs": 161,
+          "ramp": 5
+        },
+        "elevator": {
+          "count": 12,
+          "known": 2953,
+          "percent": 0.4
+        },
+        "wheelchairElevator": {
+          "count": 12,
+          "known": 2953,
+          "percent": 0.4
+        }
+      },
+      "routes": [
+        {
+          "station": "JR千駄ケ谷駅",
+          "start": {
+            "nodeId": "00001B000000000309CCD1265F757FC1",
+            "offsetMeters": 28
+          },
+          "end": {
+            "nodeId": "00001B000000000309CCA2265FCCFFC1",
+            "offsetMeters": 132
+          },
+          "normalMeters": 595.5,
+          "barrierFreeMeters": 633.1
+        },
+        {
+          "station": "都営大江戸線 国立競技場駅",
+          "start": {
+            "nodeId": "00001B000000000309CCC1A65FA9FFC1",
+            "offsetMeters": 1
+          },
+          "end": {
+            "nodeId": "00001B000000000309CCA2265FCCFFC1",
+            "offsetMeters": 132
+          },
+          "normalMeters": 299.3,
+          "barrierFreeMeters": 299.3
+        }
+      ]
+    },
+    {
+      "id": "komazawa-athletic-stadium",
+      "coverage": "none"
+    },
+    {
+      "id": "ajinomoto-field-nishigaoka",
+      "coverage": "none"
+    },
+    {
+      "id": "todoroki-stadium",
+      "coverage": "station_area",
+      "datasets": [
+        {
+          "id": "nwd_musashikosugi_station",
+          "title": "歩行空間ネットワークデータ（神奈川県川崎市武蔵小杉駅周辺地区）",
+          "url": "https://ckan.hokonavi.go.jp/dataset/nwd_musashikosugi_station",
+          "updated": "2020-03-02",
+          "linkCount": 1241
+        }
+      ],
+      "metrics": {
+        "linkCount": 1241,
+        "lowStep": {
+          "count": 1199,
+          "known": 1241,
+          "percent": 96.6
+        },
+        "wide": {
+          "count": 754,
+          "known": 1241,
+          "percent": 60.8
+        },
+        "gentle": {
+          "count": 1020,
+          "known": 1241,
+          "percent": 82.2
+        },
+        "tactile": {
+          "count": 243,
+          "known": 1241,
+          "percent": 19.6
+        },
+        "roof": {
+          "count": 87,
+          "known": 1241,
+          "percent": 7
+        },
+        "routeTypes": {
+          "known": 1241,
+          "elevator": 12,
+          "escalator": 5,
+          "stairs": 29,
+          "ramp": 1
+        },
+        "elevator": {
+          "count": 9,
+          "known": 1241,
+          "percent": 0.7
+        },
+        "wheelchairElevator": {
+          "count": 9,
+          "known": 1241,
+          "percent": 0.7
+        }
+      },
+      "note": "最寄り駅周辺（武蔵小杉駅周辺地区）のみ収録。駅から等々力陸上競技場までの全区間は未収録です。"
+    },
+    {
+      "id": "nippatsu-mitsuzawa",
+      "coverage": "none"
+    },
+    {
+      "id": "saitama-stadium-2002",
+      "coverage": "none"
+    },
+    {
+      "id": "nack5-stadium-omiya",
+      "coverage": "none"
+    },
+    {
+      "id": "fukuda-denshi-arena",
+      "coverage": "none"
+    },
+    {
+      "id": "kashiwanoha-stadium",
+      "coverage": "none"
+    },
+    {
+      "id": "hanshin-koshien-stadium",
+      "coverage": "none"
+    }
+  ]
+}

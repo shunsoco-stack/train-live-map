@@ -3,6 +3,7 @@ import type {
   OdptPassengerSurvey,
   OdptRailway,
   OdptStation,
+  OdptStationTimetable,
   OdptTrain,
   OdptTrainInformation,
 } from "./types.ts";
@@ -219,6 +220,16 @@ export function fetchOdptStations(
 ): Promise<FetchResult<OdptStation[]>> {
   return fetchWithRetry<OdptStation[]>(config, "odpt:Station", {
     "odpt:operator": operator,
+  });
+}
+
+/** 指定駅の全方面・全ダイヤの駅時刻表を取得する。 */
+export function fetchOdptStationTimetablesForStation(
+  stationId: string,
+  config: OdptConfig = getOdptConfig(),
+): Promise<FetchResult<OdptStationTimetable[]>> {
+  return fetchWithRetry<OdptStationTimetable[]>(config, "odpt:StationTimetable", {
+    "odpt:station": stationId,
   });
 }
 

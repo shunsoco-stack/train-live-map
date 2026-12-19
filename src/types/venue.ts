@@ -52,11 +52,26 @@ export interface Venue {
 
 export type VenueServiceStatus = "normal" | "delayed" | "suspended" | "unknown";
 
+export type VenueRouteTimetable =
+  | { status: "unavailable"; reason: string }
+  | {
+      status: "available";
+      asOf: string;
+      calendar: string;
+      calendarLabel: string;
+      nextCalendarLabel?: string;
+      isFallback: boolean;
+      nextHourCount: number;
+      directions: Array<{ id: string; label: string; nextHourCount: number; dailyCount: number }>;
+      timeBands: Array<{ label: string; startHour: number; endHour: number; averagePerHour: number }>;
+    };
+
 export interface VenueAccessRoute {
   id: string;
   name: string;
   status: VenueServiceStatus;
   updatedAt?: string;
+  timetable?: VenueRouteTimetable;
 }
 
 export interface VenueAccessStation {
