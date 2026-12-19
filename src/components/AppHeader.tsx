@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CircleHelp } from "lucide-react";
 import { DataSourceBadge } from "@/components/DataSourceBadge";
 import { DataUsageNotice } from "@/components/DataUsageNotice";
@@ -65,7 +66,14 @@ export function AppHeader({
             lastUpdatedAt={lastUpdatedAt}
             dataUpdatedAt={dataUpdatedAt}
           />
-          <div className={compact ? undefined : "pointer-events-auto"}>
+          <div className={`flex shrink-0 items-center gap-2 ${compact ? "" : "pointer-events-auto"}`}>
+            <Link
+              href="/venues"
+              prefetch={false}
+              className="pressable inline-flex min-h-11 min-w-10 items-center justify-center whitespace-nowrap rounded-lg px-2 text-xs font-semibold text-orange-200 hover:bg-rail-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-300"
+            >
+              会場ナビ
+            </Link>
             <DataUsageNotice source={source} />
           </div>
         </div>

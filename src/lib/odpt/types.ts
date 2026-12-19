@@ -93,10 +93,21 @@ export interface OdptTrainInformation {
   "@type"?: string;
   "owl:sameAs"?: string;
   "dc:date"?: string;
+  "dct:valid"?: string;
   "odpt:operator"?: string;
   "odpt:railway"?: string | string[];
   /** 運行情報テキスト(日本語) */
   "odpt:trainInformationText"?: string | { ja?: string; en?: string };
   /** 情報の種別(遅延・見合わせ等。事業者により有無が異なる) */
   "odpt:trainInformationStatus"?: string | { ja?: string; en?: string };
+}
+
+/** odpt:PassengerSurvey 1 件。乗降者数は調査年度別の日平均。 */
+export interface OdptPassengerSurvey {
+  "odpt:station"?: string[];
+  "odpt:includeAlighting"?: boolean;
+  "odpt:passengerSurveyObject"?: Array<{
+    "odpt:surveyYear"?: number;
+    "odpt:passengerJourneys"?: number;
+  }>;
 }

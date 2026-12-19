@@ -1,0 +1,856 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-12T23:45:00+09:00",
+  "notes": [
+    "会場・試合は各大会ガイドアプリの公開データ（公式発表由来）から生成",
+    "座標は国土地理院 住所検索APIによる代表点",
+    "最寄り駅はODPTの駅情報から実行時に計算し、このファイルには焼き込まない"
+  ],
+  "sources": {
+    "highschool-soccer-guide": "https://highschool-soccer-guide.web.app",
+    "senbatsu-guide": "https://senbatsu-guide.web.app",
+    "koshien-2026-guide": "https://koshien-2026-guide.web.app"
+  },
+  "venues": [
+    {
+      "id": "tokyo-national-stadium",
+      "name": "MUFGスタジアム（国立競技場）",
+      "shortName": "国立競技場",
+      "address": "東京都新宿区霞ヶ丘町10-1",
+      "prefecture": "東京都",
+      "location": {
+        "lat": 35.678047,
+        "lng": 139.714859,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://jns-e.com/access/",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-gpjt3"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m01",
+          "matchNumber": 1,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-28T14:30:00+09:00",
+          "home": "堀越",
+          "away": "三重",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m45",
+          "matchNumber": 45,
+          "round": "準決勝",
+          "kickoffAt": "2027-01-09T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m46",
+          "matchNumber": 46,
+          "round": "準決勝",
+          "kickoffAt": "2027-01-09T14:20:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m47",
+          "matchNumber": 47,
+          "round": "決勝",
+          "kickoffAt": "2027-01-11T14:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "komazawa-athletic-stadium",
+      "name": "駒沢陸上競技場",
+      "shortName": "駒沢",
+      "address": "東京都世田谷区駒沢公園1-1",
+      "prefecture": "東京都",
+      "location": {
+        "lat": 35.626083,
+        "lng": 139.657501,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "http://www.tef.or.jp/kopgp/access.jsp",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-10gonx3"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m15",
+          "matchNumber": 15,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "帝京",
+          "away": "飯塚",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m16",
+          "matchNumber": 16,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "佐野日大",
+          "away": "米子北",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m31",
+          "matchNumber": 31,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m32",
+          "matchNumber": 32,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": "東山",
+          "away": "鹿島学園",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m39",
+          "matchNumber": 39,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m40",
+          "matchNumber": 40,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "ajinomoto-field-nishigaoka",
+      "name": "味の素フィールド西が丘",
+      "shortName": "西が丘",
+      "address": "東京都北区西が丘3-15-1",
+      "prefecture": "東京都",
+      "location": {
+        "lat": 35.76709,
+        "lng": 139.709518,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://www.jpnsport.go.jp/hpsc/tabid/1721/Default.aspx",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-1kbvm8d"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m04",
+          "matchNumber": 4,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "聖和学園",
+          "away": "高知",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m29",
+          "matchNumber": 29,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": "帝京長岡",
+          "away": "日章学園",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m30",
+          "matchNumber": 30,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "todoroki-stadium",
+      "name": "Uvanceとどろきスタジアム by Fujitsu",
+      "shortName": "等々力",
+      "address": "神奈川県川崎市中原区等々力1-1",
+      "prefecture": "神奈川県",
+      "location": {
+        "lat": 35.586826,
+        "lng": 139.648911,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://www.frontale.co.jp/access/todoroki.html",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-1crrvsf"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m02",
+          "matchNumber": 2,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "日大藤沢",
+          "away": "生駒",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m03",
+          "matchNumber": 3,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "明桜",
+          "away": "大手前高松",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m17",
+          "matchNumber": 17,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": "神村学園",
+          "away": "札幌大谷",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m18",
+          "matchNumber": 18,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m33",
+          "matchNumber": 33,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m34",
+          "matchNumber": 34,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m41",
+          "matchNumber": 41,
+          "round": "準々決勝",
+          "kickoffAt": "2027-01-04T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m44",
+          "matchNumber": 44,
+          "round": "準々決勝",
+          "kickoffAt": "2027-01-04T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "nippatsu-mitsuzawa",
+      "name": "ニッパツ三ツ沢球技場",
+      "shortName": "三ツ沢",
+      "address": "神奈川県横浜市神奈川区三ツ沢西町3-1",
+      "prefecture": "神奈川県",
+      "location": {
+        "lat": 35.470428,
+        "lng": 139.602768,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://www.hama-midorinokyokai.or.jp/park/mitsuzawa/access.php",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-20jxu4"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m13",
+          "matchNumber": 13,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "富山第一",
+          "away": "初芝橋本",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m14",
+          "matchNumber": 14,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "市立長野",
+          "away": "佐賀東",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m19",
+          "matchNumber": 19,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m20",
+          "matchNumber": 20,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": "帝京大可児",
+          "away": "大津",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "saitama-stadium-2002",
+      "name": "埼玉スタジアム2002",
+      "shortName": "埼スタ",
+      "address": "さいたま市緑区美園2-1",
+      "prefecture": "埼玉県",
+      "location": {
+        "lat": 35.902477,
+        "lng": 139.713974,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [
+        {
+          "name": "浦和美園",
+          "operator": "埼玉高速鉄道",
+          "line": "埼玉高速鉄道線（埼玉スタジアム線）",
+          "walkText": "歩行者専用道路(1.2km)・徒歩15分",
+          "origin": "official",
+          "sourceUrl": "https://www.stadium2002.com/access.html"
+        }
+      ],
+      "links": {
+        "officialAccess": "https://www.stadium2002.com/access.html",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-hul844"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m11",
+          "matchNumber": 11,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "星稜",
+          "away": "近江",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m12",
+          "matchNumber": 12,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "羽黒",
+          "away": "ＡＩＥ国際",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m25",
+          "matchNumber": 25,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": "尚志",
+          "away": "如水館",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m26",
+          "matchNumber": 26,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m37",
+          "matchNumber": 37,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m38",
+          "matchNumber": 38,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "nack5-stadium-omiya",
+      "name": "NACK5スタジアム大宮",
+      "shortName": "NACK5",
+      "address": "埼玉県さいたま市大宮区高鼻町4",
+      "prefecture": "埼玉県",
+      "location": {
+        "lat": 35.918793,
+        "lng": 139.63179,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://www.omiyaparksoccerstadium.com/access",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-1ly1gvs"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m09",
+          "matchNumber": 9,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "前橋育英",
+          "away": "岡山学芸館",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m10",
+          "matchNumber": 10,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "西武台",
+          "away": "済美",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m27",
+          "matchNumber": 27,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m28",
+          "matchNumber": 28,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": "丸岡",
+          "away": "金光大阪",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "fukuda-denshi-arena",
+      "name": "フクダ電子アリーナ",
+      "shortName": "フクアリ",
+      "address": "千葉県千葉市中央区川崎町1-20",
+      "prefecture": "千葉県",
+      "location": {
+        "lat": 35.574673,
+        "lng": 140.12413,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://sogasportspark.com/pages/31/",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-1h0qzpm"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m05",
+          "matchNumber": 5,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "専大北上",
+          "away": "徳島市立",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m06",
+          "matchNumber": 6,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "静岡学園",
+          "away": "興南",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m21",
+          "matchNumber": 21,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": "青森山田",
+          "away": "立正大淞南",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m22",
+          "matchNumber": 22,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m35",
+          "matchNumber": 35,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m36",
+          "matchNumber": 36,
+          "round": "3回戦",
+          "kickoffAt": "2027-01-02T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m42",
+          "matchNumber": 42,
+          "round": "準々決勝",
+          "kickoffAt": "2027-01-04T12:05:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m43",
+          "matchNumber": 43,
+          "round": "準々決勝",
+          "kickoffAt": "2027-01-04T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "kashiwanoha-stadium",
+      "name": "県立柏の葉公園総合競技場",
+      "shortName": "柏の葉",
+      "address": "千葉県柏市柏の葉4-1",
+      "prefecture": "千葉県",
+      "location": {
+        "lat": 35.896393,
+        "lng": 139.937592,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点。会場の入口位置ではない"
+      },
+      "odptCoverage": "kanto",
+      "accessStations": [],
+      "links": {
+        "officialAccess": "https://www.cue-net.or.jp/kouen/kasiwa/access/",
+        "tournamentAccess": "https://www.jfa.jp/match/alljapan_highschool_2026/access.html"
+      },
+      "sourceIds": {
+        "highschool-soccer-guide": "venue-2026-1jzlrol"
+      },
+      "events": [
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m07",
+          "matchNumber": 7,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T12:05:00+09:00",
+          "home": "山梨学院",
+          "away": "柳ヶ浦",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m08",
+          "matchNumber": 8,
+          "round": "1回戦",
+          "kickoffAt": "2026-12-29T14:10:00+09:00",
+          "home": "豊川",
+          "away": "長崎総大附",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m23",
+          "matchNumber": 23,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T14:10:00+09:00",
+          "home": null,
+          "away": null,
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        },
+        {
+          "appId": "highschool-soccer-guide",
+          "tournament": "第105回全国高校サッカー選手権",
+          "tournamentYear": 2026,
+          "matchId": "m24",
+          "matchNumber": 24,
+          "round": "2回戦",
+          "kickoffAt": "2026-12-31T12:05:00+09:00",
+          "home": "高川学園",
+          "away": "流通経済大柏",
+          "sourceUrl": "https://www.jfa.jp/match/alljapan_highschool_2026/schedule_result.pdf"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    },
+    {
+      "id": "hanshin-koshien-stadium",
+      "name": "阪神甲子園球場",
+      "shortName": "甲子園",
+      "address": "兵庫県西宮市甲子園町1-82",
+      "prefecture": "兵庫県",
+      "location": {
+        "lat": 34.722427,
+        "lng": 135.361374,
+        "source": "国土地理院 住所検索API",
+        "note": "住所から求めた代表点"
+      },
+      "odptCoverage": "none",
+      "accessStations": [
+        {
+          "name": "甲子園",
+          "operator": "阪神電気鉄道",
+          "line": "阪神本線",
+          "walkText": "徒歩約3分",
+          "origin": "official",
+          "sourceUrl": "https://koshien.hanshin.co.jp/access/"
+        }
+      ],
+      "links": {
+        "officialAccess": "https://koshien.hanshin.co.jp/access/"
+      },
+      "sourceIds": {
+        "senbatsu-guide": "阪神甲子園球場",
+        "koshien-2026-guide": "阪神甲子園球場"
+      },
+      "events": [
+        {
+          "appId": "senbatsu-guide",
+          "tournament": "第99回選抜高等学校野球大会",
+          "tournamentYear": 2027,
+          "startDate": "2027-03-19",
+          "note": "組み合わせは未発表",
+          "sourceUrl": "https://www.jhbf.or.jp/senbatsu/2027/"
+        }
+      ],
+      "acquiredAt": "2026-12-12T23:45:00+09:00"
+    }
+  ]
+}
