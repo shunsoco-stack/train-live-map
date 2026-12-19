@@ -5,6 +5,7 @@ import {
   fetchOdptPassengerSurveys,
   fetchOdptRailways,
   fetchOdptStations,
+  fetchOdptStationTimetablesForStation,
   fetchOdptTrainInformationForOperator,
   OdptApiError,
 } from "@/lib/odpt/api";
@@ -13,6 +14,7 @@ import type {
   OdptPassengerSurvey,
   OdptRailway,
   OdptStation,
+  OdptStationTimetable,
   OdptTrainInformation,
 } from "@/lib/odpt/types";
 import {
@@ -21,6 +23,7 @@ import {
   selectNearestStations,
   STATION_RADIUS_METERS,
 } from "@/lib/venues/access";
+import { routeTimetables, summarizeVenueTimetable } from "@/lib/venues/timetable";
 import { cachedResponse } from "@/server/responseCache";
 import type { Venue, VenueAccessResponse, VenueAccessRoute, VenueServiceStatus } from "@/types/venue";
 
@@ -55,7 +58,7 @@ interface StationLocation {
   lat: number;
   lng: number;
   stationIds: Set<string>;
-  railwayIds: Set<string>;
+  stationIdsByRailway: Map<string, Set<string>>;
 }
 
 function localizedText(value: string | { ja?: string; en?: string } | undefined): string | undefined {
@@ -82,10 +85,16 @@ function stationLocations(venue: Venue, operator: Operator, data: OdptStation[])
 
     const name = localizedText(station["odpt:stationTitle"]) ?? localizedText(station["dc:title"]) ?? id;
     const existing = locations.get(name);
-    const location = existing ?? { id, name, operator, lat, lng, stationIds: new Set(), railwayIds: new Set() };
+    const location: StationLocation = existing ?? {
+      id, name, operator, lat, lng, stationIds: new Set(), stationIdsByRailway: new Map(),
+    };
     location.stationIds.add(id);
     const railwayId = station["odpt:railway"];
-    if (typeof railwayId === "string" && railwayId) location.railwayIds.add(railwayId);
+    if (typeof railwayId === "string" && railwayId) {
+      const ids = location.stationIdsByRailway.get(railwayId) ?? new Set<string>();
+      ids.add(id);
+      location.stationIdsByRailway.set(railwayId, ids);
+    }
 
     // 同じ事業者の同名駅は路線別のレコードをまとめ、会場に近い座標を採用する。
     if (existing && distance < distanceMetersBetween(venue.location, existing)) {
@@ -207,6 +216,17 @@ async function fetchOperatorDetails(operator: Operator) {
   };
 }
 
+async function fetchStationTimetables(stationIds: string[]) {
+  const results = await Promise.allSettled(stationIds.map((stationId) =>
+    cachedOdptList("timetables", stationId, DAY_MS, fetchOdptStationTimetablesForStation, true),
+  ));
+  const byStation = new Map<string, OdptStationTimetable[]>();
+  results.forEach((result, index) => {
+    if (result.status === "fulfilled") byStation.set(stationIds[index], result.value.data);
+  });
+  return byStation;
+}
+
 export async function getVenueAccess(venue: Venue): Promise<VenueAccessResponse> {
   const emptyResponse: VenueAccessResponse = { venue, source: "odpt", warnings: [], fetchedAt: null, stations: [] };
   if (venue.odptCoverage === "none") return emptyResponse;
@@ -229,7 +249,11 @@ export async function getVenueAccess(venue: Venue): Promise<VenueAccessResponse>
   }
 
   const nearbyOperators = new Set(nearestStations.map(({ station }) => station.operator));
-  const details = await Promise.all([...nearbyOperators].map(fetchOperatorDetails));
+  const stationIds = new Set(nearestStations.flatMap(({ station }) => [...station.stationIds]));
+  const [details, timetables] = await Promise.all([
+    Promise.all([...nearbyOperators].map(fetchOperatorDetails)),
+    fetchStationTimetables([...stationIds]),
+  ]);
   const detailsByOperator = new Map(details.map((item) => [item.operator.id, item]));
   let fetchedAt: string | null = null;
   for (const item of details) {
@@ -241,14 +265,19 @@ export async function getVenueAccess(venue: Venue): Promise<VenueAccessResponse>
   }
   if (fetchedAt === null) return mockVenueAccess(venue, warnings);
 
+  const now = new Date();
   const stations = nearestStations.map(({ station, distanceMeters, walkingMinutes }) => {
     const operatorDetails = detailsByOperator.get(station.operator.id);
-    const routes: VenueAccessRoute[] = [...station.railwayIds].map((id) => {
+    const routes: VenueAccessRoute[] = [...station.stationIdsByRailway].map(([id, routeStationIds]) => {
       const name = operatorDetails?.names.get(id)
         ?? (station.operator.id === JR_EAST ? findRailwayCatalogLine(id, "")?.name : undefined)
         ?? id.split(".").at(-1)
         ?? id;
-      return { id, name, status: "unknown", ...operatorDetails?.statuses.get(id) };
+      const tables = routeTimetables(timetables, routeStationIds, id);
+      return {
+        id, name, status: "unknown", ...operatorDetails?.statuses.get(id),
+        timetable: summarizeVenueTimetable(tables, now),
+      };
     });
     // 路線別 ID に同じ調査値が付くため、駅ごとに最新年度の値を一度だけ表示する。
     let passengers: PassengerCount | undefined;

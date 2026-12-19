@@ -87,6 +87,23 @@ export interface OdptStation {
   "geo:long"?: number;
 }
 
+/** 駅時刻表の発車 1 件。 */
+export interface OdptStationTimetableObject {
+  "odpt:departureTime"?: string;
+}
+
+/** odpt:StationTimetable 1 件（駅・路線・方面・運行日ごと）。 */
+export interface OdptStationTimetable {
+  "@id"?: string;
+  "owl:sameAs"?: string;
+  "odpt:operator"?: string;
+  "odpt:railway"?: string;
+  "odpt:station"?: string;
+  "odpt:railDirection"?: string;
+  "odpt:calendar"?: string;
+  "odpt:stationTimetableObject"?: OdptStationTimetableObject[];
+}
+
 /** odpt:TrainInformation 1 件(運行情報) */
 export interface OdptTrainInformation {
   "@id"?: string;

@@ -5,7 +5,7 @@ import { DataSourceNotice } from "@/components/DataSourceNotice";
 import { getCrowdWindows, selectDispersalStations } from "@/lib/venues/access";
 import { initialVenueAccessState, reduceVenueAccessState } from "@/lib/venues/accessState";
 import { venueDateTime, venueTime } from "@/lib/venues/format";
-import type { VenueAccessResponse, VenueAccessStation, VenueAccessRoute } from "@/types/venue";
+import type { VenueAccessResponse, VenueAccessStation, VenueAccessRoute, VenueRouteTimetable } from "@/types/venue";
 
 const REFRESH_MS = 60_000;
 
@@ -16,9 +16,56 @@ const routeStatuses = {
   unknown: { text: "情報なし", mark: "?", color: "text-rail-muted" },
 } satisfies Record<VenueAccessRoute["status"], { text: string; mark: string; color: string }>;
 
+function RouteTimetable({ timetable }: { timetable?: VenueRouteTimetable }) {
+  const title = "本数目安（ODPT駅時刻表）";
+  if (timetable?.status !== "available") {
+    return (
+      <div className="mt-1 text-xs leading-relaxed text-rail-muted">
+        <p>{title} · 時刻表データ対象外／取得不可</p>
+        <p>{timetable?.reason ?? "駅時刻表の情報がありません。"}</p>
+      </div>
+    );
+  }
+
+  const { calendarLabel, nextCalendarLabel, isFallback, nextHourCount, directions, timeBands, asOf } = timetable;
+  return (
+    <div className="mt-2 rounded-lg bg-rail-surface p-3 text-xs leading-relaxed">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+        <p className="font-semibold">{title}</p>
+        <p className="text-orange-200">
+          {calendarLabel}{nextCalendarLabel && ` → ${nextCalendarLabel}`}
+        </p>
+      </div>
+      {isFallback && <p className="mt-1 text-amber-200">該当日のダイヤがないため、別のダイヤを参考表示しています。</p>}
+      <p className="mt-2 text-rail-muted">
+        <time dateTime={asOf}>{venueDateTime.format(new Date(asOf))}</time> JSTからの直近60分
+      </p>
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <span>上下計 <strong className="text-xl tabular-nums text-orange-200">{nextHourCount}</strong> 本</span>
+        <ul className="flex min-w-0 flex-wrap gap-x-3 gap-y-1 tabular-nums">
+          {directions.map(({ id, label, nextHourCount: count }) => (
+            <li key={id}>{label} {count}本</li>
+          ))}
+        </ul>
+      </div>
+      <p className="mt-2 border-t border-rail-border pt-2 text-rail-muted">
+        時間帯別の平均（上下計・1時間あたり）{nextCalendarLabel && ` · ${calendarLabel}`}
+      </p>
+      <dl className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-4">
+        {timeBands.map(({ label, startHour, endHour, averagePerHour }) => (
+          <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-1 rounded bg-rail-bg/60 px-2 py-1.5">
+            <dt className="text-rail-muted">{label} {startHour}〜{endHour}時</dt>
+            <dd className="font-semibold tabular-nums">{averagePerHour}本</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 function StationList({ stations }: { stations: VenueAccessStation[] }) {
   return (
-    <ol className="space-y-2">
+    <ol className="space-y-2 [overflow-wrap:anywhere]">
       {stations.map((station) => (
         <li key={`${station.operatorId}:${station.id}`} className="rounded-xl border border-rail-border bg-rail-bg/60 p-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
@@ -32,7 +79,7 @@ function StationList({ stations }: { stations: VenueAccessStation[] }) {
             {station.routes.map((route) => {
               const status = routeStatuses[route.status];
               return (
-                <li key={route.id} className="py-1.5">
+                <li key={route.id} className="py-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <span>{route.name}</span>
                     <span className={`shrink-0 text-xs font-semibold ${status.color}`}>
@@ -44,6 +91,7 @@ function StationList({ stations }: { stations: VenueAccessStation[] }) {
                       情報更新 <time dateTime={route.updatedAt}>{venueDateTime.format(new Date(route.updatedAt))} JST</time>
                     </p>
                   )}
+                  <RouteTimetable timetable={route.timetable} />
                 </li>
               );
             })}
@@ -84,7 +132,7 @@ function CrowdGuidance({
     <section aria-labelledby="venue-crowd" className="rounded-2xl border border-rail-border bg-rail-surface p-4 sm:p-5">
       <h2 id="venue-crowd" className="text-xl font-bold">集中を避ける目安</h2>
       <p className="mt-2 text-sm leading-relaxed text-rail-muted">
-        混雑の実測・予測ではありません。時刻表・乗降者数・試合時刻から出した目安です
+        試合時刻や運行情報、乗降者数を参考にした案内です。混雑の実測・予測ではありません。
       </p>
 
       {windows && kickoffAt ? (
@@ -217,8 +265,11 @@ export function VenueTransit({ venueId, kickoffAt }: { venueId: string; kickoffA
   return (
     <>
       <section aria-labelledby="venue-stations" className="rounded-2xl border border-rail-border bg-rail-surface p-4 sm:p-5">
-        <h2 id="venue-stations" className="text-xl font-bold">最寄り駅候補</h2>
-        <p className="mt-2 text-sm leading-relaxed text-rail-muted">徒歩時間は直線距離×1.3÷80m/分による概算です。</p>
+        <h2 id="venue-stations" className="text-xl font-bold">最寄り駅からの基本徒歩案内</h2>
+        <p className="mt-2 text-sm leading-relaxed text-rail-muted">
+          {access?.source === "mock" ? "表示例です。" : "ODPT駅座標ベースの案内です。"}
+          徒歩時間は直線距離×1.3÷80m/分による概算です。段差や階段は考慮していません。
+        </p>
 
         {state.kind === "loading" && <p role="status" className="mt-3 text-sm text-rail-muted">駅と運行情報を取得中…</p>}
         {state.kind === "error" && (
@@ -264,6 +315,12 @@ export function VenueTransit({ venueId, kickoffAt }: { venueId: string; kickoffA
                   {access.warnings.map((warning) => <li key={warning}>{warning}</li>)}
                 </ul>
               </details>
+            )}
+            {access.stations.some((station) => station.routes.some((route) => route.timetable?.status === "available")) && (
+              <p className="text-xs leading-relaxed text-rail-muted">
+                本数は駅時刻表の発車予定です。午前4時を日付の区切りとし、2026・2027年の祝日を反映しています。
+                臨時ダイヤや運休で実際の本数と異なる場合があります。
+              </p>
             )}
             {access.stations.length > 0 ? (
               <StationList stations={access.stations} />

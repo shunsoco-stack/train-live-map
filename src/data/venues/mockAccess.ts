@@ -78,7 +78,12 @@ export function mockVenueAccess(venue: Venue, warnings: string[] = []): VenueAcc
       operatorName: MOCK_OPERATORS[operator],
       distanceMeters,
       walkingMinutes: estimateWalkingMinutes(distanceMeters),
-      routes: routes.map(([name, status]) => ({ id: `mock:${operator}:${name}`, name, status })),
+      routes: routes.map(([name, status]) => ({
+        id: `mock:${operator}:${name}`,
+        name,
+        status,
+        timetable: { status: "unavailable", reason: "モック表示中のため、実際の駅時刻表を利用できません。" },
+      })),
     })),
   };
 }
